@@ -26,7 +26,8 @@
    "versions": {
     "OpenBGPD": "9.3",
     "StayRTR": "0.6.4"
-   }
+   },
+   "status_noted": "confirmed, report drafted"
   },
   {
    "id": "HALO-F-0002",
@@ -34,7 +35,7 @@
    "title": "rtrlib keeps its old RTR session after a Session ID mismatch: FRR does not resynchronise with a restarted cache",
    "software": "rtrlib (FRR)",
    "kind": "bug",
-   "status": "needs triage",
+   "status": "confirmed, fix tested",
    "upstream": null,
    "first_seen": 1796820371.417003,
    "issue": "https://github.com/AbbasMP17/halo-findings/issues/3",
@@ -54,7 +55,8 @@
    "versions": {
     "FRR": "10.9.0-dev-halo",
     "StayRTR": "0.6.4"
-   }
+   },
+   "status_noted": "needs triage"
   },
   {
    "id": "HALO-F-0003",
@@ -80,7 +82,8 @@
    "last_seen": 1796850421.261834,
    "versions": {
     "StayRTR": "0.6.4"
-   }
+   },
+   "status_noted": "confirmed"
   }
  ]
 }

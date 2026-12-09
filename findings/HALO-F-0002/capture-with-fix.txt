@@ -1,0 +1,8 @@
+# FRR with the fixed rtrlib, its RTR exchange after StayRTR restarted (router and cache share one network namespace
+# here, so every packet shows as 'out': port 8282 is the cache, the other port the router)
+21:25:15.665 out 58564->8282 v0 Serial Query session 26693 len 12 serial 0
+21:25:15.672 out 8282->58564 v0 Error Report code 0 len 62 Corrupt Data: 'Session ID mismatch: client is desynchronized\x00'
+21:25:20.669 out 59188->8282 v0 Reset Query session 0 len 8
+21:25:20.670 out 8282->59188 v0 Cache Response session 52375 len 8
+21:25:20.670 out 8282->59188 (1 x IPv4 Prefix)
+21:25:20.670 out 8282->59188 v0 End of Data session 52375 len 12 serial 0
