@@ -22,4 +22,9 @@ HALO is a BGP security tool for network operators and for teaching: real routers
 (CAs, validators, RTR), attack and fault scenarios, and a what-if engine. Its own code is not in this repository.
 Each finding here holds what is needed to see it without HALO: versions, the rule, the evidence, and a way to repeat it.
 
-_Updated by HALO's findings pipeline, 2026-12-09 21:13 UTC._
+## Licence
+
+Apache License 2.0 ([LICENSE](LICENSE)), except the patches (`*.diff`): each is offered under the licence of the
+project it changes (OpenBGPD: ISC), so that project can take it.
+
+_Updated by HALO's findings pipeline, 2026-12-09 21:14 UTC._
