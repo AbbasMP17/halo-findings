@@ -1,0 +1,24 @@
+20:10:45.200 out 46739->8282 v1 Serial Query session 58031 len 12 serial 0
+20:11:01.108 in  8282->46739 TCP FIN
+20:11:01.108 out 46739->8282 TCP FIN
+20:11:01.108 out 46749->8282 TCP SYN
+20:11:01.108 in  8282->46749 TCP RST
+20:11:31.120 out 52241->8282 TCP SYN
+20:11:31.120 in  8282->52241 TCP SYN
+20:11:31.121 out 52241->8282 v1 Serial Query session 58031 len 12 serial 0
+20:11:31.121 in  8282->52241 v1 Error Report code 0 len 62 Corrupt Data: 'Session ID mismatch: client is desynchronized\x00'
+20:11:31.121 in  8282->52241 TCP FIN
+20:11:31.121 out 52241->8282 TCP FIN
+20:12:01.136 out 45949->8282 TCP SYN
+20:12:01.136 in  8282->45949 TCP SYN
+20:12:01.137 out 45949->8282 v1 Serial Query session 65535 len 12 serial 0
+20:12:01.137 out 45949->8282 v1 Reset Query session 0 len 8
+20:12:01.137 in  8282->45949 v1 Error Report code 0 len 62 Corrupt Data: 'Session ID mismatch: client is desynchronized\x00'
+20:12:01.137 out 45949->8282 TCP FIN
+20:12:01.137 in  8282->45949 TCP FIN
+20:12:31.167 out 59691->8282 TCP SYN
+20:12:31.167 in  8282->59691 TCP SYN
+20:12:31.167 out 59691->8282 v1 Reset Query session 0 len 8
+20:12:31.168 in  8282->59691 v1 Cache Response session 45817 len 8
+20:12:31.169 in  8282->59691 (10 x IPv4 Prefix)
+20:12:31.169 in  8282->59691 v1 End of Data session 45817 len 24 serial 0

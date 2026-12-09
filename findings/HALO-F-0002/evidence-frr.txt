@@ -1,0 +1,6 @@
+Connected to group 1
+rpki tcp cache 127.0.0.1 8282 pref 1
+Number of IPv4 Prefixes: 1
+Number of IPv6 Prefixes: 0
+
+--- bgpd log, rpki lines

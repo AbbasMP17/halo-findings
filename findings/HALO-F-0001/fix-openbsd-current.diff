@@ -1,0 +1,12 @@
+--- usr.sbin/bgpd/rtr_proto.c
++++ usr.sbin/bgpd/rtr_proto.c
+@@ -1167,6 +1167,9 @@
+ 			rtr_recalc();
+ 		}
+ 
++		/* a closed session has nothing to refresh */
++		timer_stop(&rs->timers, Timer_Rtr_Refresh);
++
+ 		if (rs->fd != -1) {
+ 			/* flush buffers */
+ 			msgbuf_clear(rs->w);
