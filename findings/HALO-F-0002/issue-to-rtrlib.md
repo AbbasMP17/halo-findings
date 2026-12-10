@@ -11,6 +11,10 @@ RFC 8210 section 5.1: the party that finds the Session IDs differ "MUST immediat
 Report PDU with code 0 ("Corrupt Data"), and the router MUST flush all data learned from that cache". Section 6: without
 that data the router "MUST fall back to a Reset Query".
 
+**Related, not the same**: #334 (rtrlib itself finds a wrong Session ID in a Cache Response and goes on applying it) and
+#335 (the Error Report it sends then). Here the cache finds the mismatch and reports it; rtrlib then never starts a new
+session. The patch below also asks for a new session in #334's place.
+
 **Seen with** FRR 10.9.0-dev (rtrlib master de65985, 9 Sep 2026) and StayRTR 0.6.4, `rpki retry_interval 5`: after the
 cache restarted, FRR sent a Serial Query with the old Session ID every 5 s (24 in 120 s), each refused, and never a
 Reset Query (3 of 3 restarts):

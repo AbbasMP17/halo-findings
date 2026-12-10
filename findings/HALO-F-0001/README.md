@@ -1,6 +1,19 @@
 # HALO-F-0001: OpenBGPD sends an RTR Serial Query with no session after its cache restarts
 
-**Software**: OpenBGPD · **Kind**: bug · **Status**: confirmed, report drafted · **First seen**: 2026-12-06 · **Last seen**: 2026-12-10
+> **Fixed upstream: do not report it.** fixed in the source by c4ee18cc4e (2026-12-07), not in a release yet (newest: 9.3): [Improve the rtr activity timer handling](https://github.com/openbsd/src/commit/c4ee18cc4e80ad4b23971a95593739fb44496948).
+
+**Software**: OpenBGPD · **Kind**: bug · **Status**: fixed upstream before it was reported · **First seen**: 2026-12-06 · **Last seen**: 2026-12-10
+
+## Upstream now
+
+**fixed in the source by c4ee18cc4e (2026-12-07), not in a release yet (newest: 9.3)** (checked 2026-12-10, in openbsd/src usr.sbin/bgpd/rtr_proto.c rev 1.59 (2026/12/10)). What the check looks for: the refresh timer stopped when the session closes (or no Serial Query without a session).
+
+Commits to that file since the finding:
+
+- [3782d94c0c](https://github.com/openbsd/src/commit/3782d94c0cc86c8328ae4b5aa6c986ca4c359675) 2026-12-10 Check the session state early before fumbling with the session_id.
+- [4482fcc38b](https://github.com/openbsd/src/commit/4482fcc38b08b21411fc128b7435bb61526ce7fd) 2026-12-09 Improve the aspa merge function rtr_aspa_insert
+- [6da749fd90](https://github.com/openbsd/src/commit/6da749fd906bf46f45f4fcc91f48c82476d8e7f4) 2026-12-09 Improve error message. The error is triggered is the provider set is
+- [c4ee18cc4e](https://github.com/openbsd/src/commit/c4ee18cc4e80ad4b23971a95593739fb44496948) 2026-12-07 Improve the rtr activity timer handling
 
 ## The rule
 
@@ -24,17 +37,6 @@ Versions: OpenBGPD 9.3, StayRTR 0.6.4
 - [`how-to-report.md`](how-to-report.md)
 - [`report.md`](report.md)
 
-| run | serial_query_without_session | mismatches | without_roas_s |
-|---|---|---|---|
-| 1 | 0 | 1 | 31 |
-| 2 | 0 | 1 | 30 |
-| 3 | 1 | 2 | 60 |
-| 4 | 1 | 2 | 60 |
-| 5 | 0 | 1 | 30 |
-| 6 | 0 | 1 | 30 |
-| 7 | 1 | 2 | 60 |
-| 8 | 1 | 2 | 60 |
+## Reporting
 
-## Upstream
-
-Not reported yet. Where: bugs@openbsd.org (the bgpd code), or https://github.com/openbgpd-portable/openbgpd-portable/issues. The steps and the text to send: [`how-to-report.md`](how-to-report.md).
+Not to be reported: it is fixed upstream (above). The drafted report stays here as a record.

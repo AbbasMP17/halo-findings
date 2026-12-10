@@ -6,7 +6,7 @@
    "title": "OpenBGPD sends an RTR Serial Query with no session after its cache restarts",
    "software": "OpenBGPD",
    "kind": "bug",
-   "status": "confirmed, report drafted",
+   "status": "fixed upstream before it was reported",
    "upstream": null,
    "first_seen": 1796533200.0,
    "issue": "https://github.com/AbbasMP17/halo-findings/issues/1",

@@ -2,6 +2,17 @@
 
 **Software**: rtrlib (FRR) · **Kind**: bug · **Status**: confirmed, fix tested · **First seen**: 2026-12-09 · **Last seen**: 2026-12-10
 
+## Upstream now
+
+**not fixed in the source** (checked 2026-12-10, in rtrlib/rtrlib rtrlib/rtr/packets.c (master)). What the check looks for: a Corrupt Data error makes rtrlib ask for a new session (a Reset Query).
+
+Issues and pull requests upstream on the subject (to see whether it is reported already):
+
+- [#335](https://github.com/rtrlib/rtrlib/issues/335) (open) Session ID mismatch sends stack bytes in the Error Report
+- [#334](https://github.com/rtrlib/rtrlib/issues/334) (open) Cache Response payload is applied after a Session ID mismatch
+- [#337](https://github.com/rtrlib/rtrlib/pull/337) (open) rtr: bound EOD error report length
+- [#79](https://github.com/rtrlib/rtrlib/pull/79) (closed) packets: save new interval values only after session_id check
+
 ## The rule
 
 FRR (its RTR client is rtrlib) after its RTR cache restarts with a new Session ID: RFC 8210 section 5.1 asks the
@@ -23,12 +34,6 @@ Versions: FRR 10.9.0-dev-halo, StayRTR 0.6.4
 - [`how-to-report.md`](how-to-report.md)
 - [`issue-to-rtrlib.md`](issue-to-rtrlib.md)
 
-| run | back_within_120_s | after_s |
-|---|---|---|
-| 1 | False | None |
-| 2 | False | None |
-| 3 | False | None |
+## Reporting
 
-## Upstream
-
-Not reported yet. Where: https://github.com/rtrlib/rtrlib/issues. The steps and the text to send: [`how-to-report.md`](how-to-report.md).
+Not reported yet. Where: https://github.com/rtrlib/rtrlib/issues. The steps and the text to send: [`how-to-report.md`](how-to-report.md). Before sending: `halo findings check` (upstream, now).
