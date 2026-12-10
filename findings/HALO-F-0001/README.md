@@ -1,6 +1,6 @@
 # HALO-F-0001: OpenBGPD sends an RTR Serial Query with no session after its cache restarts
 
-**Software**: OpenBGPD · **Kind**: bug · **Status**: confirmed, report drafted · **First seen**: 2026-12-06 · **Last seen**: 2026-12-09
+**Software**: OpenBGPD · **Kind**: bug · **Status**: confirmed, report drafted · **First seen**: 2026-12-06 · **Last seen**: 2026-12-10
 
 ## The rule
 
@@ -12,7 +12,7 @@ Reset Query. Found by HALO in v83 (OpenBGPD 9.3).
 
 Versions: OpenBGPD 9.3, StayRTR 0.6.4
 
-3 of 8 cache restarts: a Serial Query with session 65535 (no session) went out before the Reset Query, the cache refused it, and the router stayed without ROAs one more retry interval
+4 of 8 cache restarts: a Serial Query with session 65535 (no session) went out before the Reset Query, the cache refused it, and the router stayed without ROAs one more retry interval
 
 ## Files
 
@@ -26,14 +26,14 @@ Versions: OpenBGPD 9.3, StayRTR 0.6.4
 
 | run | serial_query_without_session | mismatches | without_roas_s |
 |---|---|---|---|
-| 1 | 1 | 2 | 61 |
-| 2 | 1 | 2 | 59 |
-| 3 | 0 | 1 | 30 |
-| 4 | 0 | 1 | 31 |
-| 5 | 0 | 1 | 31 |
+| 1 | 0 | 1 | 31 |
+| 2 | 0 | 1 | 30 |
+| 3 | 1 | 2 | 60 |
+| 4 | 1 | 2 | 60 |
+| 5 | 0 | 1 | 30 |
 | 6 | 0 | 1 | 30 |
-| 7 | 1 | 2 | 61 |
-| 8 | 0 | 1 | 31 |
+| 7 | 1 | 2 | 60 |
+| 8 | 1 | 2 | 60 |
 
 ## Upstream
 

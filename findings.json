@@ -19,15 +19,25 @@
       "StayRTR": "0.6.4"
      },
      "observed": "3 of 8 cache restarts: a Serial Query with session 65535 (no session) went out before the Reset Query, the cache refused it, and the router stayed without ROAs one more retry interval"
+    },
+    {
+     "time": 1796886499.3398738,
+     "result": "bug",
+     "versions": {
+      "OpenBGPD": "9.3",
+      "StayRTR": "0.6.4"
+     },
+     "observed": "4 of 8 cache restarts: a Serial Query with session 65535 (no session) went out before the Reset Query, the cache refused it, and the router stayed without ROAs one more retry interval"
     }
    ],
-   "last_run": 1796850374.120548,
-   "last_seen": 1796850374.120548,
+   "last_run": 1796886499.3398738,
+   "last_seen": 1796886499.3398738,
    "versions": {
     "OpenBGPD": "9.3",
     "StayRTR": "0.6.4"
    },
-   "status_noted": "confirmed, report drafted"
+   "status_noted": "confirmed, report drafted",
+   "gone": false
   },
   {
    "id": "HALO-F-0002",
@@ -48,15 +58,25 @@
       "StayRTR": "0.6.4"
      },
      "observed": "3 of 3 cache restarts: FRR was not connected again 120 s later although its retry interval is 5 s"
+    },
+    {
+     "time": 1796886940.9026794,
+     "result": "bug",
+     "versions": {
+      "FRR": "10.9.0-dev-halo",
+      "StayRTR": "0.6.4"
+     },
+     "observed": "3 of 3 cache restarts: FRR was not connected again 120 s later although its retry interval is 5 s"
     }
    ],
-   "last_run": 1796850817.5099869,
-   "last_seen": 1796850817.5099869,
+   "last_run": 1796886940.9026794,
+   "last_seen": 1796886940.9026794,
    "versions": {
     "FRR": "10.9.0-dev-halo",
     "StayRTR": "0.6.4"
    },
-   "status_noted": "needs triage"
+   "status_noted": "confirmed, fix tested",
+   "gone": false
   },
   {
    "id": "HALO-F-0003",
@@ -76,14 +96,23 @@
       "StayRTR": "0.6.4"
      },
      "observed": "OpenBGPD: 0 ROA, 0 ASPA; FRR: 1 ROA, 0 ASPA (1 and 1 expected, RTR version 2); StayRTR: 127.0.0.1:33654 (v0) / Serial: 0: has bad version (received: v2, current: v0) error"
+    },
+    {
+     "time": 1796886545.7345796,
+     "result": "limitation",
+     "versions": {
+      "StayRTR": "0.6.4"
+     },
+     "observed": "OpenBGPD: 0 ROA, 0 ASPA; FRR: 1 ROA, 0 ASPA (1 and 1 expected, RTR version 2); StayRTR: 127.0.0.1:49240 (v0) / Serial: 0: has bad version (received: v2, current: v0) error"
     }
    ],
-   "last_run": 1796850421.261834,
-   "last_seen": 1796850421.261834,
+   "last_run": 1796886545.7345796,
+   "last_seen": 1796886545.7345796,
    "versions": {
     "StayRTR": "0.6.4"
    },
-   "status_noted": "confirmed"
+   "status_noted": "confirmed",
+   "gone": false
   }
  ]
 }

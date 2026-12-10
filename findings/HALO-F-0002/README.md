@@ -1,6 +1,6 @@
 # HALO-F-0002: rtrlib keeps its old RTR session after a Session ID mismatch: FRR does not resynchronise with a restarted cache
 
-**Software**: rtrlib (FRR) · **Kind**: bug · **Status**: needs triage · **First seen**: 2026-12-09 · **Last seen**: 2026-12-09
+**Software**: rtrlib (FRR) · **Kind**: bug · **Status**: confirmed, fix tested · **First seen**: 2026-12-09 · **Last seen**: 2026-12-10
 
 ## The rule
 
@@ -17,7 +17,11 @@ Versions: FRR 10.9.0-dev-halo, StayRTR 0.6.4
 ## Files
 
 - [`analysis.md`](analysis.md)
+- [`capture-with-fix.txt`](capture-with-fix.txt)
 - [`evidence-frr.txt`](evidence-frr.txt)
+- [`fix-rtrlib.diff`](fix-rtrlib.diff)
+- [`how-to-report.md`](how-to-report.md)
+- [`issue-to-rtrlib.md`](issue-to-rtrlib.md)
 
 | run | back_within_120_s | after_s |
 |---|---|---|
@@ -27,4 +31,4 @@ Versions: FRR 10.9.0-dev-halo, StayRTR 0.6.4
 
 ## Upstream
 
-Not reported yet. Where: https://github.com/rtrlib/rtrlib/issues. The analysis, when there is one, is next to this page; a person reports it after confirming it.
+Not reported yet. Where: https://github.com/rtrlib/rtrlib/issues. The steps and the text to send: [`how-to-report.md`](how-to-report.md).

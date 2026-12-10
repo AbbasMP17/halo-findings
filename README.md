@@ -7,9 +7,9 @@ each finding's issue are updated by them.
 
 | Finding | Software | What | Kind | Status | First seen | Last seen |
 |---|---|---|---|---|---|---|
-| [HALO-F-0001](findings/HALO-F-0001/README.md) | OpenBGPD | OpenBGPD sends an RTR Serial Query with no session after its cache restarts | bug | confirmed, report drafted | 2026-12-06 | 2026-12-09 |
-| [HALO-F-0002](findings/HALO-F-0002/README.md) | rtrlib (FRR) | rtrlib keeps its old RTR session after a Session ID mismatch: FRR does not resynchronise with a restarted cache | bug | confirmed, fix tested | 2026-12-09 | 2026-12-09 |
-| [HALO-F-0003](findings/HALO-F-0003/README.md) | StayRTR | StayRTR does not speak RTR version 2, so it cannot serve ASPA | limitation | confirmed | 2026-12-06 | 2026-12-09 |
+| [HALO-F-0001](findings/HALO-F-0001/README.md) | OpenBGPD | OpenBGPD sends an RTR Serial Query with no session after its cache restarts | bug | confirmed, report drafted | 2026-12-06 | 2026-12-10 |
+| [HALO-F-0002](findings/HALO-F-0002/README.md) | rtrlib (FRR) | rtrlib keeps its old RTR session after a Session ID mismatch: FRR does not resynchronise with a restarted cache | bug | confirmed, fix tested | 2026-12-09 | 2026-12-10 |
+| [HALO-F-0003](findings/HALO-F-0003/README.md) | StayRTR | StayRTR does not speak RTR version 2, so it cannot serve ASPA | limitation | confirmed | 2026-12-06 | 2026-12-10 |
 
 **Status**: *needs triage* (found by a probe, not yet confirmed by a person); *confirmed* (cause understood);
 *reported* (sent upstream, with the link); *fixed upstream*; *no longer seen* (a newer version passes the probe).
@@ -27,4 +27,4 @@ Each finding here holds what is needed to see it without HALO: versions, the rul
 Apache License 2.0 ([LICENSE](LICENSE)), except the patches (`*.diff`): each is offered under the licence of the
 project it changes (OpenBGPD: ISC), so that project can take it.
 
-_Updated by HALO's findings pipeline, 2026-12-09 21:32 UTC._
+_Updated by HALO's findings pipeline, 2026-12-10 07:15 UTC._
