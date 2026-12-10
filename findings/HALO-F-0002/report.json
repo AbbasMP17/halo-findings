@@ -1,0 +1,24 @@
+{
+ "title": "After a Session ID mismatch (Corrupt Data), rtrlib keeps the old session and never sends a Reset Query",
+ "description": "When the RTR cache restarts with a new Session ID, the router's next Serial Query carries the old Session ID, and the cache answers with an Error Report, Corrupt Data (\"Session ID mismatch\"), as RFC 8210 section 5.1 asks. rtrlib then goes to `RTR_ERROR_FATAL`, connects again after the retry interval, and sends the same Serial Query with the same old Session ID, which gets the same error, again and again. `request_session_id` is set again only in `rtr_purge_outdated_records()`, once the expire interval has run out (7200 s by default), so until then the router keeps the old records and cannot resynchronise with the cache.",
+ "rfc": "RFC 8210 section 5.1: the party that finds the Session IDs differ \"MUST immediately terminate the session with an Error Report PDU with code 0 (\"Corrupt Data\"), and the router MUST flush all data learned from that cache\". Section 6: without that data the router \"MUST fall back to a Reset Query\".",
+ "related": "Related, not the same: #334 (rtrlib itself finds a wrong Session ID in a Cache Response and goes on applying it) and #335 (the Error Report it sends then). Here the cache finds the mismatch and reports it, and rtrlib never starts a new session.",
+ "steps": [
+  "An RTR cache that restarts with a new Session ID: StayRTR 0.6.4, `stayrtr -cache roas.json -bind 127.0.0.1:8282 -rtr.retry 30` (one ROA in `roas.json` is enough).",
+  "A router using rtrlib: FRR with `rpki retry_interval 5` and `rpki cache tcp 127.0.0.1 8282 preference 1`.",
+  "Wait until the router holds the cache's ROA, then stop StayRTR and start it again.",
+  "Watch the RTR exchange, or StayRTR's log with `-loglevel debug` (it prints each query and why it refuses it)."
+ ],
+ "expected": "After the Corrupt Data error, the next connection sends a Reset Query, and the router has the cache's data again within one retry interval.",
+ "actual": "FRR sent a Serial Query with the old Session ID every 5 s (24 in 120 s), each refused, and never a Reset Query; it kept the old records. In 3 of 3 restarts it was not resynchronised 120 s later. The exchange, captured on the router:",
+ "evidence": "12:44:02.934 router -> cache  Serial Query session 45115 serial 0\n12:44:02.935 cache -> router  Error Report Corrupt Data: 'Session ID mismatch: client is desynchronized'\n12:44:07.937 router -> cache  Serial Query session 45115 serial 0\n12:44:07.937 cache -> router  Error Report Corrupt Data: 'Session ID mismatch: client is desynchronized'\n12:44:12.940 router -> cache  Serial Query session 45115 serial 0\n12:44:12.940 cache -> router  Error Report Corrupt Data: 'Session ID mismatch: client is desynchronized'",
+ "evidence_file": "capture-without-fix.txt",
+ "fix": "Ask for a new session on Corrupt Data, both when the cache reports it and where rtrlib itself finds a wrong Session ID in a Cache Response (#334's place). The records are kept until the new set has arrived and then replaced, as for any reset (`is_resetting`), so the router has no gap; flushing them at once instead would follow section 5.1 to the letter, at the price of no ROAs until the new set arrives. Which one you prefer is yours to say; a pull request can follow.",
+ "diff_file": "fix-rtrlib.diff",
+ "fix_result": "With it, the same 3 restarts: one refused Serial Query, a Reset Query at the next try, the cache's data again after 11 s, each time. rtrlib's unit tests with it: 13 of 15 pass; `test_packets` and `test_packets_static` do not compile here (GCC on Ubuntu 26.10: \"conflicting types for '__wrap_tr_send_all'\" in the test file), with or without the patch.",
+ "versions": [
+  "rtrlib: master at de65985 (9 Sep 2026, \"rtr: Fix debug build in FreeBSD 14\"); the code in question is the same in `packets.c` today",
+  "Operating system: Linux (Ubuntu 26.10), x86_64; GCC, CMake, `-D RTRLIB_TRANSPORT_SSH=No -D WITH_BGPSEC=No`",
+  "RTR cache: StayRTR 0.6.4; router: FRR 10.9.0-dev (master of 1 Dec 2026) with this rtrlib"
+ ]
+}

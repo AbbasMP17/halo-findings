@@ -29,12 +29,13 @@ Versions: OpenBGPD 9.3, StayRTR 0.6.4
 
 ## Files
 
+- [`REPORT.md`](REPORT.md)
 - [`capture.txt`](capture.txt)
 - [`email-to-bugs-openbsd.txt`](email-to-bugs-openbsd.txt)
 - [`evidence-capture.txt`](evidence-capture.txt)
 - [`fix-openbgpd-9.3.diff`](fix-openbgpd-9.3.diff)
 - [`fix-openbsd-current.diff`](fix-openbsd-current.diff)
-- [`how-to-report.md`](how-to-report.md)
+- [`report.json`](report.json)
 - [`report.md`](report.md)
 
 ## Reporting

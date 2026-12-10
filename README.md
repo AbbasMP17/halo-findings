@@ -30,4 +30,4 @@ Each finding here holds what is needed to see it without HALO: versions, the rul
 Apache License 2.0 ([LICENSE](LICENSE)), except the patches (`*.diff`): each is offered under the licence of the
 project it changes (OpenBGPD: ISC), so that project can take it.
 
-_Updated by HALO's findings pipeline, 2026-12-10 14:18 UTC._
+_Updated by HALO's findings pipeline, 2026-12-10 14:51 UTC._

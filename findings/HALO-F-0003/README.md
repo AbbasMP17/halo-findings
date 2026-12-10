@@ -30,8 +30,9 @@ OpenBGPD: 0 ROA, 0 ASPA; FRR: 1 ROA, 0 ASPA (1 and 1 expected, RTR version 2); S
 
 ## Files
 
+- [`REPORT.md`](REPORT.md)
 - [`analysis.md`](analysis.md)
 
 ## Reporting
 
-Not reported yet. Where: https://github.com/bgp/stayrtr/issues. The analysis, when there is one, is next to this page; a person reports it after confirming it. Before sending: `halo findings check` (upstream, now).
+A limitation, not a bug: nothing to report as a fault ([REPORT.md](REPORT.md)).

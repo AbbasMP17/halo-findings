@@ -27,13 +27,14 @@ Versions: FRR 10.9.0-dev-halo, StayRTR 0.6.4
 
 ## Files
 
+- [`REPORT.md`](REPORT.md)
 - [`analysis.md`](analysis.md)
 - [`capture-with-fix.txt`](capture-with-fix.txt)
+- [`capture-without-fix.txt`](capture-without-fix.txt)
 - [`evidence-frr.txt`](evidence-frr.txt)
 - [`fix-rtrlib.diff`](fix-rtrlib.diff)
-- [`how-to-report.md`](how-to-report.md)
-- [`issue-to-rtrlib.md`](issue-to-rtrlib.md)
+- [`report.json`](report.json)
 
 ## Reporting
 
-Not reported yet. Where: https://github.com/rtrlib/rtrlib/issues. The steps and the text to send: [`how-to-report.md`](how-to-report.md). Before sending: `halo findings check` (upstream, now).
+Not reported yet. Where: https://github.com/rtrlib/rtrlib/issues. **How, in three steps, with the text ready: [REPORT.md](REPORT.md).**

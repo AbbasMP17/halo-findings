@@ -1,0 +1,8 @@
+# FRR with rtrlib master de65985, its RTR exchange after StayRTR restarted (HALO's findings pipeline, 9 Dec 2026):
+# every 5 s the same Serial Query with the old Session ID, refused each time, never a Reset Query
+12:44:02.934 router -> cache  Serial Query session 45115 serial 0
+12:44:02.935 cache -> router  Error Report Corrupt Data: 'Session ID mismatch: client is desynchronized'
+12:44:07.937 router -> cache  Serial Query session 45115 serial 0
+12:44:07.937 cache -> router  Error Report Corrupt Data: 'Session ID mismatch: client is desynchronized'
+12:44:12.940 router -> cache  Serial Query session 45115 serial 0
+12:44:12.940 cache -> router  Error Report Corrupt Data: 'Session ID mismatch: client is desynchronized'

@@ -1,0 +1,19 @@
+{
+ "title": "bgpd: RTR refresh timer queues a Serial Query with no session after a cache restart",
+ "description": "After the RTR cache restarts (new Session ID), bgpd's first Serial Query gets Corrupt Data, as expected; bgpd resets the session (session_id = -1) and closes the connection. The refresh timer set at the last End of Data is not stopped when the session closes; if it runs out while the session is closed, RTR_EVNT_TIMER_REFRESH queues a Serial Query with session_id -1 (65535 on the wire), which goes out on the next connection before the Reset Query; the cache refuses it, and bgpd stays without the cache's ROAs for one more retry interval.",
+ "steps": [
+  "One bgpd with `rtr 127.0.0.1 { port 8282 }` and StayRTR 0.6.4 with `-rtr.refresh 10 -rtr.retry 30`.",
+  "Wait for the ROAs, kill StayRTR and start it again (a new Session ID).",
+  "Watch `bgpctl show rtr` and `bgpctl show sets`: in 4 of 11 restarts, the second Session ID mismatch (59 to 61 s without ROAs instead of 30 s)."
+ ],
+ "expected": "With no session, the next connection sends only a Reset Query (RFC 8210 section 6).",
+ "actual": "A Serial Query with session 65535 goes out before the Reset Query and is refused.",
+ "evidence_file": "capture.txt",
+ "fix": "Stop the refresh timer when the session closes.",
+ "diff_file": "fix-openbsd-current.diff",
+ "fix_result": "With it, 11 restarts showed the second mismatch 0 times (30 to 31 s every time). Tested on 9.3 (portable, Linux).",
+ "versions": [
+  "OpenBGPD-portable 9.3 on Linux (Ubuntu 26.10, x86_64); the same code in usr.sbin/bgpd/rtr_proto.c rev 1.55",
+  "RTR cache: StayRTR 0.6.4 (RTR version 1)"
+ ]
+}
