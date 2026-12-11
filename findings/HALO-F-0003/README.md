@@ -1,6 +1,6 @@
 # HALO-F-0003: StayRTR does not speak RTR version 2, so it cannot serve ASPA
 
-**Software**: StayRTR · **Kind**: limitation · **Status**: confirmed · **First seen**: 2026-12-06 · **Last seen**: 2026-12-10
+**Software**: StayRTR · **Kind**: limitation · **Status**: confirmed · **First seen**: 2026-12-06 · **Last seen**: 2026-12-11
 
 ## Upstream now
 
@@ -26,12 +26,17 @@ to use rpki-client. A limitation, not a bug: version 2 is still a draft.
 
 Versions: StayRTR 0.6.4
 
-OpenBGPD: 0 ROA, 0 ASPA; FRR: 1 ROA, 0 ASPA (1 and 1 expected, RTR version 2); StayRTR: 127.0.0.1:49240 (v0) / Serial: 0: has bad version (received: v2, current: v0) error
+OpenBGPD: 0 ROA, 0 ASPA; FRR: 1 ROA, 0 ASPA (1 and 1 expected, RTR version 2); StayRTR: 127.0.0.1:43064 (v0) / Serial: 0: has bad version (received: v2, current: v0) error
 
 ## Files
 
 - [`REPORT.md`](REPORT.md)
 - [`analysis.md`](analysis.md)
+
+| router | roas | aspas |
+|---|---|---|
+| openbgpd | 0 | 0 |
+| frr | 1 | 0 |
 
 ## Reporting
 

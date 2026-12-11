@@ -28,16 +28,83 @@
       "StayRTR": "0.6.4"
      },
      "observed": "4 of 8 cache restarts: a Serial Query with session 65535 (no session) went out before the Reset Query, the cache refused it, and the router stayed without ROAs one more retry interval"
+    },
+    {
+     "time": 1796972578.1683056,
+     "result": "bug",
+     "versions": {
+      "OpenBGPD": "9.3",
+      "StayRTR": "0.6.4"
+     },
+     "observed": "2 of 8 cache restarts: a Serial Query with session 65535 (no session) went out before the Reset Query, the cache refused it, and the router stayed without ROAs one more retry interval"
     }
    ],
-   "last_run": 1796886499.3398738,
-   "last_seen": 1796886499.3398738,
+   "last_run": 1796972578.1683056,
+   "last_seen": 1796972578.1683056,
    "versions": {
     "OpenBGPD": "9.3",
     "StayRTR": "0.6.4"
    },
-   "status_noted": "confirmed, report drafted",
-   "gone": false
+   "status_noted": "fixed upstream before it was reported",
+   "gone": false,
+   "upstream_check": {
+    "checked": 1796971763.8828158,
+    "fixed": true,
+    "what": "the refresh timer stopped when the session closes (or no Serial Query without a session)",
+    "commits": [
+     {
+      "sha": "c34c0195ca",
+      "date": "2026-12-10",
+      "title": "Another round of cleanups in the rtr_proto code.",
+      "url": "https://github.com/openbsd/src/commit/c34c0195ca2e1438d6f1dc927baf0df04538325c"
+     },
+     {
+      "sha": "3782d94c0c",
+      "date": "2026-12-10",
+      "title": "Check the session state early before fumbling with the session_id.",
+      "url": "https://github.com/openbsd/src/commit/3782d94c0cc86c8328ae4b5aa6c986ca4c359675"
+     },
+     {
+      "sha": "4482fcc38b",
+      "date": "2026-12-09",
+      "title": "Improve the aspa merge function rtr_aspa_insert",
+      "url": "https://github.com/openbsd/src/commit/4482fcc38b08b21411fc128b7435bb61526ce7fd"
+     },
+     {
+      "sha": "6da749fd90",
+      "date": "2026-12-09",
+      "title": "Improve error message. The error is triggered is the provider set is",
+      "url": "https://github.com/openbsd/src/commit/6da749fd906bf46f45f4fcc91f48c82476d8e7f4"
+     },
+     {
+      "sha": "c4ee18cc4e",
+      "date": "2026-12-07",
+      "title": "Improve the rtr activity timer handling",
+      "url": "https://github.com/openbsd/src/commit/c4ee18cc4e80ad4b23971a95593739fb44496948"
+     }
+    ],
+    "reports": [],
+    "newest": "9.3",
+    "tested": "9.3",
+    "outdated": false,
+    "error": null,
+    "where": "openbsd/src usr.sbin/bgpd/rtr_proto.c rev 1.60 (2026/12/10)",
+    "fix": {
+     "sha": "c4ee18cc4e",
+     "date": "2026-12-07",
+     "title": "Improve the rtr activity timer handling",
+     "url": "https://github.com/openbsd/src/commit/c4ee18cc4e80ad4b23971a95593739fb44496948"
+    },
+    "head": {
+     "sha": "0af4d8a887",
+     "date": "2026-12-10"
+    },
+    "security_policy": {
+     "url": "https://www.openbsd.org/security.html",
+     "contact": "security@openbsd.org"
+    },
+    "fixed_in_newest": false
+   }
   },
   {
    "id": "HALO-F-0002",
@@ -67,53 +134,102 @@
       "StayRTR": "0.6.4"
      },
      "observed": "3 of 3 cache restarts: FRR was not connected again 120 s later although its retry interval is 5 s"
+    },
+    {
+     "time": 1796973022.158765,
+     "result": "bug",
+     "versions": {
+      "FRR": "10.9.0-dev-halo",
+      "StayRTR": "0.6.4"
+     },
+     "observed": "3 of 3 cache restarts: FRR was not connected again 120 s later although its retry interval is 5 s"
     }
    ],
-   "last_run": 1796886940.9026794,
-   "last_seen": 1796886940.9026794,
+   "last_run": 1796973022.158765,
+   "last_seen": 1796973022.158765,
    "versions": {
     "FRR": "10.9.0-dev-halo",
     "StayRTR": "0.6.4"
    },
-   "status_noted": "confirmed, fix tested",
+   "status_noted": "reported",
    "gone": false,
    "repro_results": [
     {
      "ref": "v0.8.0",
      "fix": false,
      "verdict": "BUG",
-     "time": 1796970052.197328
+     "line": "rtrlib v0.8.0: in 60 s after the restart, 12 Serial Queries, 0 Reset Queries",
+     "time": 1796971846.470724
     },
     {
      "ref": "de65985c78",
      "fix": false,
      "verdict": "BUG",
-     "time": 1796970052.197328
+     "line": "rtrlib de65985c78: in 60 s after the restart, 12 Serial Queries, 0 Reset Queries",
+     "time": 1796971954.8348336
     },
     {
      "ref": "de65985c78",
      "fix": true,
      "verdict": "OK",
-     "time": 1796970052.197328
-    },
-    {
-     "ref": "v0.8.0",
-     "fix": true,
-     "verdict": "OK",
-     "time": 1796970052.197328
+     "line": "rtrlib de65985c78 with the fix: in 60 s after the restart, 1 Serial Queries, 1 Reset Queries",
+     "time": 1796972060.6144464
     }
    ],
    "upstream_report_state": "open",
-   "posted_missing": [
-    "Steps to reproduce the issue",
-    "Expected results",
-    "Actual results",
-    "Versions",
-    "A fix",
-    "Security",
-    "the finding's ID (HALO-F-0002), by which HALO follows the report",
-    "most of the text (1097 of 4669 characters)"
-   ]
+   "posted_missing": [],
+   "upstream_check": {
+    "checked": 1796971768.567656,
+    "fixed": false,
+    "what": "a Corrupt Data error makes rtrlib ask for a new session (a Reset Query)",
+    "commits": [],
+    "reports": [
+     {
+      "number": 340,
+      "state": "open",
+      "title": "After a Session ID mismatch (Corrupt Data), rtrlib keeps the old session and never sends a Reset Que",
+      "url": "https://github.com/rtrlib/rtrlib/issues/340"
+     },
+     {
+      "number": 335,
+      "state": "open",
+      "title": "Session ID mismatch sends stack bytes in the Error Report",
+      "url": "https://github.com/rtrlib/rtrlib/issues/335"
+     },
+     {
+      "number": 334,
+      "state": "open",
+      "title": "Cache Response payload is applied after a Session ID mismatch",
+      "url": "https://github.com/rtrlib/rtrlib/issues/334"
+     },
+     {
+      "number": 337,
+      "state": "open",
+      "title": "rtr: bound EOD error report length",
+      "url": "https://github.com/rtrlib/rtrlib/pull/337"
+     },
+     {
+      "number": 79,
+      "state": "closed",
+      "title": "packets: save new interval values only after session_id check",
+      "url": "https://github.com/rtrlib/rtrlib/pull/79"
+     }
+    ],
+    "newest": "v0.8.0",
+    "tested": null,
+    "outdated": null,
+    "error": null,
+    "where": "rtrlib/rtrlib rtrlib/rtr/packets.c (master)",
+    "head": {
+     "sha": "de65985c78",
+     "date": "2026-09-09"
+    },
+    "security_policy": {
+     "url": "https://github.com/rtrlib/rtrlib/blob/HEAD/SECURITY.md",
+     "contact": "security-rtrlib@googlegroups.com"
+    },
+    "fixed_in_newest": false
+   }
   },
   {
    "id": "HALO-F-0003",
@@ -141,15 +257,90 @@
       "StayRTR": "0.6.4"
      },
      "observed": "OpenBGPD: 0 ROA, 0 ASPA; FRR: 1 ROA, 0 ASPA (1 and 1 expected, RTR version 2); StayRTR: 127.0.0.1:49240 (v0) / Serial: 0: has bad version (received: v2, current: v0) error"
+    },
+    {
+     "time": 1796972625.6930547,
+     "result": "limitation",
+     "versions": {
+      "StayRTR": "0.6.4"
+     },
+     "observed": "OpenBGPD: 0 ROA, 0 ASPA; FRR: 1 ROA, 0 ASPA (1 and 1 expected, RTR version 2); StayRTR: 127.0.0.1:43064 (v0) / Serial: 0: has bad version (received: v2, current: v0) error"
     }
    ],
-   "last_run": 1796886545.7345796,
-   "last_seen": 1796886545.7345796,
+   "last_run": 1796972625.6930547,
+   "last_seen": 1796972625.6930547,
    "versions": {
     "StayRTR": "0.6.4"
    },
    "status_noted": "confirmed",
-   "gone": false
+   "gone": false,
+   "upstream_check": {
+    "checked": 1796972061.7470245,
+    "fixed": false,
+    "what": "RTR version 2 defined",
+    "commits": [],
+    "reports": [
+     {
+      "number": 2,
+      "state": "closed",
+      "title": "Remove -verify option",
+      "url": "https://github.com/bgp/stayrtr/issues/2"
+     },
+     {
+      "number": 187,
+      "state": "open",
+      "title": "Always send the version Error Report before closing the connection",
+      "url": "https://github.com/bgp/stayrtr/pull/187"
+     },
+     {
+      "number": 126,
+      "state": "open",
+      "title": "First stab at implementing draft-ietf-sidrops-8210bis-14",
+      "url": "https://github.com/bgp/stayrtr/pull/126"
+     },
+     {
+      "number": 156,
+      "state": "open",
+      "title": "Putting back ASPA support.",
+      "url": "https://github.com/bgp/stayrtr/pull/156"
+     },
+     {
+      "number": 168,
+      "state": "closed",
+      "title": "Connection drops when enabling Version 2 (ASPA + ROA) on Huawei NetEngine8000",
+      "url": "https://github.com/bgp/stayrtr/issues/168"
+     },
+     {
+      "number": 165,
+      "state": "closed",
+      "title": "RTR v2 clients cannot negotiate down to v1 \u2014 connection closed without Error Report",
+      "url": "https://github.com/bgp/stayrtr/issues/165"
+     },
+     {
+      "number": 147,
+      "state": "closed",
+      "title": "StayRTR RPM packaging, missing stayrtr binary",
+      "url": "https://github.com/bgp/stayrtr/issues/147"
+     },
+     {
+      "number": 142,
+      "state": "closed",
+      "title": "Fix race sending error report before tcp connection closed",
+      "url": "https://github.com/bgp/stayrtr/pull/142"
+     }
+    ],
+    "newest": "v0.6.4",
+    "tested": "0.6.4",
+    "outdated": false,
+    "error": null,
+    "where": "bgp/stayrtr lib/structs.go (master)",
+    "head": {
+     "sha": "f833a75e4b",
+     "date": "2026-08-27"
+    },
+    "security_policy": null,
+    "fixed_in_newest": false
+   }
   }
  ]
 }

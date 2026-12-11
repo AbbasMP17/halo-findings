@@ -2,7 +2,7 @@
 
 > **Fixed upstream: do not report it.** fixed in the source by c4ee18cc4e (2026-12-07), not in a release yet (newest: 9.3): [Improve the rtr activity timer handling](https://github.com/openbsd/src/commit/c4ee18cc4e80ad4b23971a95593739fb44496948).
 
-**Software**: OpenBGPD · **Kind**: bug · **Status**: fixed upstream before it was reported · **First seen**: 2026-12-06 · **Last seen**: 2026-12-10
+**Software**: OpenBGPD · **Kind**: bug · **Status**: fixed upstream before it was reported · **First seen**: 2026-12-06 · **Last seen**: 2026-12-11
 
 ## Upstream now
 
@@ -26,7 +26,7 @@ Reset Query. Found by HALO in v83 (OpenBGPD 9.3).
 
 Versions: OpenBGPD 9.3, StayRTR 0.6.4
 
-4 of 8 cache restarts: a Serial Query with session 65535 (no session) went out before the Reset Query, the cache refused it, and the router stayed without ROAs one more retry interval
+2 of 8 cache restarts: a Serial Query with session 65535 (no session) went out before the Reset Query, the cache refused it, and the router stayed without ROAs one more retry interval
 
 ## Files
 
@@ -38,6 +38,17 @@ Versions: OpenBGPD 9.3, StayRTR 0.6.4
 - [`fix-openbsd-current.diff`](fix-openbsd-current.diff)
 - [`report.json`](report.json)
 - [`report.md`](report.md)
+
+| run | serial_query_without_session | mismatches | without_roas_s |
+|---|---|---|---|
+| 1 | 0 | 1 | 30 |
+| 2 | 1 | 2 | 60 |
+| 3 | 0 | 1 | 31 |
+| 4 | 0 | 1 | 31 |
+| 5 | 0 | 1 | 31 |
+| 6 | 0 | 1 | 30 |
+| 7 | 1 | 2 | 59 |
+| 8 | 0 | 1 | 31 |
 
 ## Reporting
 
