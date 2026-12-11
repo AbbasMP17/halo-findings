@@ -6,10 +6,11 @@
 
 ## Upstream now
 
-**fixed in the source by c4ee18cc4e (2026-12-07), not in a release yet (newest: 9.3)** (checked 2026-12-10, in openbsd/src usr.sbin/bgpd/rtr_proto.c rev 1.59 (2026/12/10)). What the check looks for: the refresh timer stopped when the session closes (or no Serial Query without a session).
+**fixed in the source by c4ee18cc4e (2026-12-07), not in a release yet (newest: 9.3)** (checked 2026-12-11, in openbsd/src usr.sbin/bgpd/rtr_proto.c rev 1.60 (2026/12/10)). What the check looks for: the refresh timer stopped when the session closes (or no Serial Query without a session).
 
 Commits to that file since the finding:
 
+- [c34c0195ca](https://github.com/openbsd/src/commit/c34c0195ca2e1438d6f1dc927baf0df04538325c) 2026-12-10 Another round of cleanups in the rtr_proto code.
 - [3782d94c0c](https://github.com/openbsd/src/commit/3782d94c0cc86c8328ae4b5aa6c986ca4c359675) 2026-12-10 Check the session state early before fumbling with the session_id.
 - [4482fcc38b](https://github.com/openbsd/src/commit/4482fcc38b08b21411fc128b7435bb61526ce7fd) 2026-12-09 Improve the aspa merge function rtr_aspa_insert
 - [6da749fd90](https://github.com/openbsd/src/commit/6da749fd906bf46f45f4fcc91f48c82476d8e7f4) 2026-12-09 Improve error message. The error is triggered is the provider set is

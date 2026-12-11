@@ -45,8 +45,8 @@
    "title": "rtrlib keeps its old RTR session after a Session ID mismatch: FRR does not resynchronise with a restarted cache",
    "software": "rtrlib (FRR)",
    "kind": "bug",
-   "status": "confirmed, fix tested",
-   "upstream": null,
+   "status": "reported",
+   "upstream": "https://github.com/rtrlib/rtrlib/issues/340",
    "first_seen": 1796820371.417003,
    "issue": "https://github.com/AbbasMP17/halo-findings/issues/3",
    "history": [
@@ -76,7 +76,44 @@
     "StayRTR": "0.6.4"
    },
    "status_noted": "confirmed, fix tested",
-   "gone": false
+   "gone": false,
+   "repro_results": [
+    {
+     "ref": "v0.8.0",
+     "fix": false,
+     "verdict": "BUG",
+     "time": 1796970052.197328
+    },
+    {
+     "ref": "de65985c78",
+     "fix": false,
+     "verdict": "BUG",
+     "time": 1796970052.197328
+    },
+    {
+     "ref": "de65985c78",
+     "fix": true,
+     "verdict": "OK",
+     "time": 1796970052.197328
+    },
+    {
+     "ref": "v0.8.0",
+     "fix": true,
+     "verdict": "OK",
+     "time": 1796970052.197328
+    }
+   ],
+   "upstream_report_state": "open",
+   "posted_missing": [
+    "Steps to reproduce the issue",
+    "Expected results",
+    "Actual results",
+    "Versions",
+    "A fix",
+    "Security",
+    "the finding's ID (HALO-F-0002), by which HALO follows the report",
+    "most of the text (1097 of 4669 characters)"
+   ]
   },
   {
    "id": "HALO-F-0003",

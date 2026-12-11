@@ -4,7 +4,7 @@
 
 ## Upstream now
 
-**not fixed in the source** (checked 2026-12-10, in bgp/stayrtr lib/structs.go (master)). What the check looks for: RTR version 2 defined.
+**not fixed in the source** (checked 2026-12-11, in bgp/stayrtr lib/structs.go (master)). What the check looks for: RTR version 2 defined.
 
 Issues and pull requests upstream on the subject (to see whether it is reported already):
 
