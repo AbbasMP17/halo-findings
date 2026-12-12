@@ -2,11 +2,11 @@
 
 > **Fixed upstream: do not report it.** fixed in the source by c4ee18cc4e (2026-12-07), not in a release yet (newest: 9.3): [Improve the rtr activity timer handling](https://github.com/openbsd/src/commit/c4ee18cc4e80ad4b23971a95593739fb44496948).
 
-**Software**: OpenBGPD · **Kind**: bug · **Status**: fixed upstream before it was reported · **First seen**: 2026-12-06 · **Last seen**: 2026-12-11
+**Software**: OpenBGPD · **Kind**: bug · **Status**: fixed upstream before it was reported · **First seen**: 2026-12-06 · **Last seen**: 2026-12-12
 
 ## Upstream now
 
-**fixed in the source by c4ee18cc4e (2026-12-07), not in a release yet (newest: 9.3)** (checked 2026-12-11, in openbsd/src usr.sbin/bgpd/rtr_proto.c rev 1.60 (2026/12/10)). What the check looks for: the refresh timer stopped when the session closes (or no Serial Query without a session).
+**fixed in the source by c4ee18cc4e (2026-12-07), not in a release yet (newest: 9.3)** (checked 2026-12-12, in openbsd/src usr.sbin/bgpd/rtr_proto.c rev 1.60 (2026/12/10)). What the check looks for: the refresh timer stopped when the session closes (or no Serial Query without a session).
 
 Commits to that file since the finding:
 
@@ -41,13 +41,13 @@ Versions: OpenBGPD 9.3, StayRTR 0.6.4
 
 | run | serial_query_without_session | mismatches | without_roas_s |
 |---|---|---|---|
-| 1 | 0 | 1 | 30 |
-| 2 | 1 | 2 | 60 |
-| 3 | 0 | 1 | 31 |
-| 4 | 0 | 1 | 31 |
-| 5 | 0 | 1 | 31 |
-| 6 | 0 | 1 | 30 |
-| 7 | 1 | 2 | 59 |
+| 1 | 0 | 1 | 31 |
+| 2 | 0 | 1 | 31 |
+| 3 | 1 | 2 | 60 |
+| 4 | 1 | 2 | 60 |
+| 5 | 0 | 1 | 30 |
+| 6 | 0 | 1 | 31 |
+| 7 | 0 | 1 | 30 |
 | 8 | 0 | 1 | 31 |
 
 ## Reporting

@@ -1,10 +1,10 @@
 # HALO-F-0002: rtrlib keeps its old RTR session after a Session ID mismatch: FRR does not resynchronise with a restarted cache
 
-**Software**: rtrlib (FRR) · **Kind**: bug · **Status**: reported · **First seen**: 2026-12-09 · **Last seen**: 2026-12-11
+**Software**: rtrlib (FRR) · **Kind**: bug · **Status**: reported · **First seen**: 2026-12-09 · **Last seen**: 2026-12-12
 
 ## Upstream now
 
-**not fixed in the source** (checked 2026-12-11, in rtrlib/rtrlib rtrlib/rtr/packets.c (master)). What the check looks for: a Corrupt Data error makes rtrlib ask for a new session (a Reset Query).
+**not fixed in the source** (checked 2026-12-12, in rtrlib/rtrlib rtrlib/rtr/packets.c (master)). What the check looks for: a Corrupt Data error makes rtrlib ask for a new session (a Reset Query).
 
 Issues and pull requests upstream on the subject (to see whether it is reported already):
 
